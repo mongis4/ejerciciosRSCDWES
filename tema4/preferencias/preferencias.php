@@ -4,20 +4,22 @@
     $establecidas = "";
 
     $idioma = $_SESSION['preferencias']['idioma'] ?? 'es';
-    $perfilpublico = $_SESSION['preferencias']['perfil'] ?? 'si';
-    $zonahoraria = $_SESSION['preferencias']['zonahoraria'] ?? 'GMT';
+    $perfil = $_SESSION['preferencias']['perfil'] ?? 'si';
+    $zonahoraria = $_SESSION['preferencias']['zonahoraria'] ?? 'GMT-1';
 
     if(isset($_POST['submit'])){
         $establecidas = "Preferencia de usuario guardadas";
 
         $idioma = $_POST['idioma'] ?? 'es';
-        $perfilpublico = $_POST['perfil'] ?? 'no';
+        $perfil = $_POST['perfil'] ?? 'no';
         $zonahoraria =$_POST['zonahoraria'] ?? 'GMT';
 
         $_SESSION['preferencias']['idioma'] = $idioma;
-        $_SESSION['preferencias']['perfil'] = $perfilpublico;
+        $_SESSION['preferencias']['perfil'] = $perfil;
         $_SESSION['preferencias']['zonahoraria'] = $zonahoraria;
         
+    } else {
+        $establecidas = "";
     }
 
 ?>
@@ -51,7 +53,7 @@
 <form name="enviar" method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" class="col g-3">
     <h1>Preferencias Usuario</h1>
   <div class="col-auto">
-    <p><?php echo $establecidas ?></p>
+    <p style="color: red;"><?php echo $establecidas;?></p>
     <label for="idioma" class="visually-hidden">Idioma</label>
     <select name="idioma" class="form-select" aria-label="Default select example" id="idioma">
         <option value="es" <?= $idioma == 'es' ? 'selected' : '' ?>>Español</option>

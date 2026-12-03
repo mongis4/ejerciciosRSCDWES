@@ -1,11 +1,17 @@
 <?php 
 
     session_start();
-    
-    if(isset($_POST['vaciar'])){
-        $idioma = "";
-        $perfilpublico = "";
-        $zonahoraria = "";
+
+    $borradas = false;
+
+    if(isset($_POST['vaciar']) && $_SESSION['preferencias']){
+        unset($_SESSION['preferencias']['idioma']);
+        unset($_SESSION['preferencias']['perfil']);
+        unset($_SESSION['preferencias']['zonahoraria']);
+        $idioma = "No establecido";
+        $perfilpublico = "No establecido";
+        $zonahoraria = "No establecido";
+        $borradas = true;
     }else {
         $idioma = $_SESSION['preferencias']['idioma'] ?? 'No establecido';
         $perfilpublico = $_SESSION['preferencias']['perfil'] ?? 'No establecido';
@@ -29,6 +35,15 @@
   <body>
     <div class="contenedor">
       <div class="titulo">👤⚙ Preferencias</div>
+      <p style="color: red;"><?php
+      
+      if(isset($_POST['vaciar']) && !$_SESSION['preferencias'] && !$borradas){
+            echo "Debes fijar primero las preferencias.";
+      };
+    if($borradas){
+        echo "Preferencias borradas";
+    }
+      ?></p>
 
       <div class="dato">
         <strong>Idioma:</strong><?php echo $idioma?>
