@@ -1,12 +1,16 @@
 <?php 
 
     session_start();
-
     
-    $idioma = $_SESSION['preferencias']['idioma'] ?? 'No establecido';
-    $perfilpublico = $_SESSION['preferencias']['perfil'] ?? 'No establecido';
-    $zonahoraria = $_SESSION['preferencias']['zonahoraria'] ?? 'No establecido';
-    
+    if(isset($_POST['vaciar'])){
+        $idioma = "";
+        $perfilpublico = "";
+        $zonahoraria = "";
+    }else {
+        $idioma = $_SESSION['preferencias']['idioma'] ?? 'No establecido';
+        $perfilpublico = $_SESSION['preferencias']['perfil'] ?? 'No establecido';
+        $zonahoraria = $_SESSION['preferencias']['zonahoraria'] ?? 'No establecido';
+    }
     
 ?>
 
@@ -39,8 +43,9 @@
       </div>
 
       <div class="botones">
+        <a href="preferencias.php">
         <button class="establecer" onclick="">Establecer</button>
-
+        </a>
         <form class="form-inline"
               name="vaciar"
               method="POST"
